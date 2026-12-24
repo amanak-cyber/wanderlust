@@ -12,15 +12,17 @@ router
   .route("/")
   .get(wrapAsync(listingController.index))
   .post(
-  isLoggedIn,
-  (req, res, next) => { console.log("1. upload start"); next(); },
-  upload.single("listing[image]"),
-  uploadToCloudinary,
-  validateListing,
-  wrapAsync(listingController.createListing),
-);
+    isLoggedIn,
+    (req, res, next) => {
+      console.log("1. upload start");
+      next();
+    },
+    upload.single("listing[image]"),
+    uploadToCloudinary,
+    validateListing,
+    wrapAsync(listingController.createListing),
+  );
 
-  
 // New Route
 router.get("/new", isLoggedIn, listingController.renderNewForm);
 
@@ -31,6 +33,7 @@ router
   .put(
     isLoggedIn,
     isOwner,
+    upload.single("listing[image]"),
     validateListing,
     wrapAsync(listingController.updateListing),
   )
