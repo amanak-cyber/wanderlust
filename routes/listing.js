@@ -34,6 +34,7 @@ router
     isLoggedIn,
     isOwner,
     upload.single("listing[image]"),
+    uploadToCloudinary,
     validateListing,
     wrapAsync(listingController.updateListing),
   )
