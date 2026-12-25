@@ -3,8 +3,7 @@ const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 
 const MONGO_URL =
-  "mongodb+srv://aman965452_db_user:x6njFeZuo1dj8Drk@cluster0.46gml6r.mongodb.net/";
-
+  process.env.ATLASDB_URL;
 main()
   .then(() => {
     console.log("connected to DB");
