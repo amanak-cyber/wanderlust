@@ -7,10 +7,19 @@ const map = new mapboxgl.Map({
   zoom: 9,
 });
 
-const marker = new mapboxgl.Marker({ color: "black" })
+const popup = new mapboxgl.Popup({ offset: 25 }).setDOMContent(makePopup());
+
+new mapboxgl.Marker({ color: "black" })
   .setLngLat(listing.geometry.coordinates)
-  .settPopup(new mapboxgl.Popup({offset: 25})
-    .setHTML(
-      `<h4>${listing.location}</h4><p>Exact Location Provided After Booking</p>`
-    ))
+  .setPopup(popup)
   .addTo(map);
+
+function makePopup() {
+  const box = document.createElement("div");
+  const title = document.createElement("h4");
+  const text = document.createElement("p");
+  title.textContent = listing.location;
+  text.textContent = "Exact Location Provided After Booking";
+  box.append(title, text);
+  return box;
+}

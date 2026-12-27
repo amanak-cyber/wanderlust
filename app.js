@@ -56,9 +56,9 @@ const sessionOptions = {
   },
 };
 
-app.get("/", (req, res) => {
-  res.send("hii i am route");
-});
+// app.get("/", (req, res) => {
+//   res.send("hii i am route");
+// });
 
 app.use(session(sessionOptions));
 app.use(flash());
